@@ -17,68 +17,109 @@ st.set_page_config(
 )
 
 # Custom CSS for clean UI
-st.markdown("""
+st.markdown(
+    """
 <style>
     .main-header {
         text-align: center;
-        padding: 1rem 0;
-        border-bottom: 2px solid #4A90A4;
+        padding: 2rem 0;
+        border-bottom: 2px solid #00D4FF;
         margin-bottom: 2rem;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 15px;
     }
     .main-header h1 {
-        color: #2C3E50;
+        color: #00D4FF;
         margin-bottom: 0.5rem;
+        font-size: 3rem;
+        text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
     }
     .main-header p {
-        color: #7F8C8D;
-        font-size: 1rem;
+        color: #E0E0E0;
+        font-size: 1.2rem;
     }
     .chat-message {
-        padding: 1rem;
-        border-radius: 10px;
+        padding: 1.2rem;
+        border-radius: 12px;
         margin-bottom: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     }
     .user-message {
-        background-color: #E8F4F8;
-        border-left: 4px solid #4A90A4;
+        background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        border-left: 4px solid #00D4FF;
+        color: #FFFFFF !important;
+    }
+    .user-message strong {
+        color: #00D4FF !important;
     }
     .assistant-message {
-        background-color: #F8F9FA;
-        border-left: 4px solid #27AE60;
+        background: linear-gradient(135deg, #1e3a5f 0%, #0d2137 100%);
+        border-left: 4px solid #00FF88;
+        color: #FFFFFF !important;
+    }
+    .assistant-message strong {
+        color: #00FF88 !important;
     }
     .source-tag {
         display: inline-block;
-        background-color: #EBF5FB;
-        color: #2980B9;
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
+        background-color: rgba(0, 212, 255, 0.2);
+        color: #00D4FF;
+        padding: 0.3rem 0.6rem;
+        border-radius: 20px;
         font-size: 0.8rem;
         margin-right: 0.5rem;
+        border: 1px solid #00D4FF;
     }
     .status-indicator {
         font-size: 0.85rem;
-        padding: 0.5rem;
-        border-radius: 5px;
+        padding: 0.6rem;
+        border-radius: 8px;
         margin-bottom: 1rem;
+        font-weight: 500;
     }
     .status-online {
-        background-color: #D5F4E6;
-        color: #27AE60;
+        background-color: rgba(0, 255, 136, 0.2);
+        color: #00FF88;
+        border: 1px solid #00FF88;
     }
     .status-offline {
-        background-color: #FADBD8;
-        color: #E74C3C;
+        background-color: rgba(255, 71, 87, 0.2);
+        color: #FF4757;
+        border: 1px solid #FF4757;
+    }
+    .stTextInput > div > div > input {
+        background-color: #1a202c !important;
+        color: #FFFFFF !important;
+        border: 2px solid #00D4FF !important;
+        border-radius: 10px !important;
+    }
+    .stButton > button {
+        background: linear-gradient(135deg, #00D4FF 0%, #0099CC 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+    }
+    .stButton > button:hover {
+        transform: scale(1.05) !important;
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.5) !important;
     }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 # Header
-st.markdown("""
+st.markdown(
+    """
 <div class="main-header">
     <h1>🤖 Jarvis</h1>
-    <p>Enterprise AI Assistant</p>
+    <p>Your Enterprise AI Assistant</p>
 </div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 
 def check_backend_status():
@@ -152,22 +193,32 @@ with st.sidebar:
 # Display chat history
 for message in st.session_state.messages:
     if message["role"] == "user":
-        st.markdown(f"""
+        st.markdown(
+            f"""
         <div class="chat-message user-message">
-            <strong>You:</strong><br>{message["content"]}
+            <strong>💬 You:</strong><br>
+            <span style="color: #FFFFFF;">{message["content"]}</span>
         </div>
-        """, unsafe_allow_html=True)
+        """,
+            unsafe_allow_html=True,
+        )
     else:
         sources_html = ""
         if message.get("sources"):
-            sources_html = "<br><br><strong>Sources:</strong> "
+            sources_html = (
+                "<br><br><strong style='color: #00FF88;'>📚 Sources:</strong> "
+            )
             sources_html += " ".join([f'<span class="source-tag">{s}</span>' for s in message["sources"]])
-        
-        st.markdown(f"""
+
+        st.markdown(
+            f"""
         <div class="chat-message assistant-message">
-            <strong>Jarvis:</strong><br>{message["content"]}{sources_html}
+            <strong>🤖 Jarvis:</strong><br>
+            <span style="color: #FFFFFF;">{message["content"]}</span>{sources_html}
         </div>
-        """, unsafe_allow_html=True)
+        """,
+            unsafe_allow_html=True,
+        )
 
 # Chat input
 st.divider()
@@ -212,6 +263,6 @@ if ask_button and user_input:
 # Footer
 st.markdown("---")
 st.markdown(
-    "<center><small>Jarvis AI Assistant • Powered by LLaMA & Pinecone</small></center>",
-    unsafe_allow_html=True
+    "<center><small style='color: #888;'>✨ Jarvis AI Assistant • Powered by LLaMA & Pinecone ✨</small></center>",
+    unsafe_allow_html=True,
 )
