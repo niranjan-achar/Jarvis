@@ -134,14 +134,14 @@ with st.sidebar:
     
     st.divider()
     
-    st.header("📖 Quick Help")
-    st.write("Ask questions about:")
-    st.write("• Pricing & subscriptions")
-    st.write("• Password reset")
-    st.write("• Integrations & API")
-    st.write("• Security & compliance")
-    st.write("• Billing & refunds")
-    st.write("• Team management")
+    # st.header("📖 Quick Help")
+    # st.write("Ask questions about:")
+    # st.write("• Pricing & subscriptions")
+    # st.write("• Password reset")
+    # st.write("• Integrations & API")
+    # st.write("• Security & compliance")
+    # st.write("• Billing & refunds")
+    # st.write("• Team management")
     
     st.divider()
     
